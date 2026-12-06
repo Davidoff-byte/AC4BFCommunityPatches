@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="AC4">
+      <UniqueIdentifier>{B7E5D95A-2D3A-5593-9AD5-BDC5524D06A5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\BinaryTools">
+      <UniqueIdentifier>{CCE2A9E2-A6E1-5AC4-A6BA-F6F6E2FEB10D}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\Scimitar">
+      <UniqueIdentifier>{3072C2F8-93AF-50FC-AB62-34E7337744EB}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\Scimitar\Entity">
+      <UniqueIdentifier>{FA2E8921-2C38-5BE0-B833-DFCF2DFF506E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\Scimitar\Entity\AI">
+      <UniqueIdentifier>{7D4AD78E-EB9E-5068-9A1A-AB8226DA33DD}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\Scimitar\Entity\Components">
+      <UniqueIdentifier>{3F96B18B-D9CA-5DDB-8C5E-A892DDBC3F0C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\Scimitar\Entity\LiteRagdoll">
+      <UniqueIdentifier>{56F2130B-1ABD-525B-A31D-0C79A706EFCE}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\Scimitar\Entity\Skeleton">
+      <UniqueIdentifier>{FC141C69-48A6-5657-8058-3FCF5893FE6C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\Scimitar\Navigation">
+      <UniqueIdentifier>{D9235CBD-9921-58F6-80BB-C0C79F31DC55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\Scimitar\Universe">
+      <UniqueIdentifier>{DBBDAC18-59B1-58BD-847F-1044CBA6D7E7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="AC4\Scimitar\World">
+      <UniqueIdentifier>{699F749D-6FD3-5AD4-AECF-5E1EE05DCCB1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="AC4\AbstractGameplayCoordinator.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\AbstractInventoryOwner.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\ActionKit.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\ActionSetPlayerEntityBuilder.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\BinaryTools\BinaryReader.cpp">
+      <Filter>AC4\BinaryTools</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\BinaryTools\BinaryWriter.cpp">
+      <Filter>AC4\BinaryTools</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Camera2.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\CameraManager2.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\CLAssassin.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\CollisionFilterInfo.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\DebugTask.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\DirectDataAccess.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\DynamicProperties.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\EconomicSystemSettings.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\CustomClasses.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\FastLoadSerializer.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Fire.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\fsm_assassintask.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Global.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\GraphicObject.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\HandleManager.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Hierarchy.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\HookMath.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\ICameraTransition.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\IESrv.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\InventoryContainer.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Log.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Material.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Memory.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\MissionManager.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\ObjectBlockAllocator.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\ObjectManager.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\PadManager.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\PlayerProgressionManager.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\SaveGameManager.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\DataLayer.cpp">
+      <Filter>AC4\Scimitar</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\AI\AbstractEntityAI.cpp">
+      <Filter>AC4\Scimitar\Entity\AI</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\AI\AIActor.cpp">
+      <Filter>AC4\Scimitar\Entity\AI</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\AI\AIEntityHelper.cpp">
+      <Filter>AC4\Scimitar\Entity\AI</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\AI\Human.cpp">
+      <Filter>AC4\Scimitar\Entity\AI</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\ActionComponent.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\AIComponent.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\BipedComponent.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\CharacterController.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\Component.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\GameplayCoordinatorComponent.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\GuidanceSystemComponent.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\LiteRagdollComponent.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\PhysicComponent.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\SkeletonComponent.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Components\VisualComponent.cpp">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Entity.cpp">
+      <Filter>AC4\Scimitar\Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdoll.cpp">
+      <Filter>AC4\Scimitar\Entity\LiteRagdoll</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdollCapsule.cpp">
+      <Filter>AC4\Scimitar\Entity\LiteRagdoll</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdollExternalCapsule.cpp">
+      <Filter>AC4\Scimitar\Entity\LiteRagdoll</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Skeleton\Bone.cpp">
+      <Filter>AC4\Scimitar\Entity\Skeleton</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Skeleton\BoneHandle.cpp">
+      <Filter>AC4\Scimitar\Entity\Skeleton</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Entity\Skeleton\BoneModifier.cpp">
+      <Filter>AC4\Scimitar\Entity\Skeleton</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\EntityBuilder.cpp">
+      <Filter>AC4\Scimitar</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\GameBootstrap.cpp">
+      <Filter>AC4\Scimitar</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\ICustomShaderSetup.cpp">
+      <Filter>AC4\Scimitar</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\LoadingThread.cpp">
+      <Filter>AC4\Scimitar</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Navigation\NavFlowManager.cpp">
+      <Filter>AC4\Scimitar\Navigation</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Navigation\NavInfoManager.cpp">
+      <Filter>AC4\Scimitar\Navigation</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Navigation\NavMeshManager.cpp">
+      <Filter>AC4\Scimitar\Navigation</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\ObjectShape.cpp">
+      <Filter>AC4\Scimitar</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Statechart.cpp">
+      <Filter>AC4\Scimitar</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\UIButtonTranslation.cpp">
+      <Filter>AC4\Scimitar</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Universe\DataLayerManager.cpp">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Universe\LoadingScreenComponent.cpp">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Universe\LocalizationManager.cpp">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Universe\SceneManager.cpp">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\Universe\UniverseComponent.cpp">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\World\NavalManager.cpp">
+      <Filter>AC4\Scimitar\World</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\World\World.cpp">
+      <Filter>AC4\Scimitar\World</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Scimitar\World\WorldComponent.cpp">
+      <Filter>AC4\Scimitar\World</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\scimitarCommandLineOptions.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\SystemStateManager.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Time.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\UIInventoryContext.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\Utils.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+    <ClCompile Include="AC4\ViewSurface.cpp">
+      <Filter>AC4</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AC4\AbstractGameplayCoordinator.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\AbstractInventoryOwner.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\ACHook.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\ActionKit.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\ActionSetPlayerEntityBuilder.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\BinaryTools\BinaryReader.h">
+      <Filter>AC4\BinaryTools</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\BinaryTools\BinaryWriter.h">
+      <Filter>AC4\BinaryTools</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Camera2.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\CameraManager2.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\CLAssassin.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\CollisionFilterInfo.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\BaseTypes.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\CoreTypes.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\DebugTask.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\DirectDataAccess.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\DynamicProperties.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\EconomicSystemSettings.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\CustomClasses.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\FastLoadSerializer.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Fire.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\fsm_assassintask.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\GameEnums.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\GameTypes.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Global.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\GraphicObject.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\GraphicsTypes.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\HandleManager.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Hierarchy.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\HookMath.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\ICameraTransition.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\IESrv.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\InventoryContainer.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Log.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Material.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Memory.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\MenuManager.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\MissionManager.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\ObjectBlockAllocator.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\ObjectManager.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\PadManager.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\PlayerProgressionManager.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\SaveGameManager.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\DataLayer.h">
+      <Filter>AC4\Scimitar</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\AI\AbstractEntityAI.h">
+      <Filter>AC4\Scimitar\Entity\AI</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\AI\AIActor.h">
+      <Filter>AC4\Scimitar\Entity\AI</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\AI\AIEntityHelper.h">
+      <Filter>AC4\Scimitar\Entity\AI</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\AI\Human.h">
+      <Filter>AC4\Scimitar\Entity\AI</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\ActionComponent.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\AIComponent.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\BipedComponent.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\CharacterController.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\Component.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\GameplayCoordinatorComponent.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\GuidanceSystemComponent.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\LiteRagdollComponent.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\PhysicComponent.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\SkeletonComponent.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Components\VisualComponent.h">
+      <Filter>AC4\Scimitar\Entity\Components</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Entity.h">
+      <Filter>AC4\Scimitar\Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdoll.h">
+      <Filter>AC4\Scimitar\Entity\LiteRagdoll</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdollCapsule.h">
+      <Filter>AC4\Scimitar\Entity\LiteRagdoll</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdollExternalCapsule.h">
+      <Filter>AC4\Scimitar\Entity\LiteRagdoll</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Skeleton\Bone.h">
+      <Filter>AC4\Scimitar\Entity\Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Skeleton\BoneHandle.h">
+      <Filter>AC4\Scimitar\Entity\Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Entity\Skeleton\BoneModifier.h">
+      <Filter>AC4\Scimitar\Entity\Skeleton</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\EntityBuilder.h">
+      <Filter>AC4\Scimitar</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\GameBootstrap.h">
+      <Filter>AC4\Scimitar</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\ICustomShaderSetup.h">
+      <Filter>AC4\Scimitar</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\LoadingThread.h">
+      <Filter>AC4\Scimitar</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Navigation\NavFlowManager.h">
+      <Filter>AC4\Scimitar\Navigation</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Navigation\NavInfoManager.h">
+      <Filter>AC4\Scimitar\Navigation</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Navigation\NavMeshManager.h">
+      <Filter>AC4\Scimitar\Navigation</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\ObjectShape.h">
+      <Filter>AC4\Scimitar</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Statechart.h">
+      <Filter>AC4\Scimitar</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\UIButtonTranslation.h">
+      <Filter>AC4\Scimitar</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Universe\DataLayerManager.h">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Universe\LoadingScreenComponent.h">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Universe\LocalizationManager.h">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Universe\SceneManager.h">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\Universe\UniverseComponent.h">
+      <Filter>AC4\Scimitar\Universe</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\World\NavalManager.h">
+      <Filter>AC4\Scimitar\World</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\World\World.h">
+      <Filter>AC4\Scimitar\World</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Scimitar\World\WorldComponent.h">
+      <Filter>AC4\Scimitar\World</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\scimitarCommandLineOptions.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\SystemStateManager.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\SharedData.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Time.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\UIInventoryContext.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\Utils.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\ViewSurface.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+    <ClInclude Include="AC4\WhiteRoomManager.h">
+      <Filter>AC4</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

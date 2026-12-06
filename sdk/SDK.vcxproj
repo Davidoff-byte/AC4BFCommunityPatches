@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AC4 SDK: the game's types and wrappers for calling game functions, shared by the modules as a static library -->
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E2772C89-D0A3-44FB-A355-AFD990C7BACB}</ProjectGuid>
+    <RootNamespace>SDK</RootNamespace>
+    <ProjectName>SDK</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\build\Common.props" />
+  <PropertyGroup>
+    <TargetName>AC4SDK</TargetName>
+    <!-- The .lib stays in the intermediate folder, nothing is deployed -->
+    <OutDir>$(IntDir)</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(CPRootDir)sdk;$(CPRootDir)external\imgui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>IMGUI_API=__declspec(dllimport);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="AC4\AbstractGameplayCoordinator.cpp" />
+    <ClCompile Include="AC4\AbstractInventoryOwner.cpp" />
+    <ClCompile Include="AC4\ActionKit.cpp" />
+    <ClCompile Include="AC4\ActionSetPlayerEntityBuilder.cpp" />
+    <ClCompile Include="AC4\BinaryTools\BinaryReader.cpp" />
+    <ClCompile Include="AC4\BinaryTools\BinaryWriter.cpp" />
+    <ClCompile Include="AC4\Camera2.cpp" />
+    <ClCompile Include="AC4\CameraManager2.cpp" />
+    <ClCompile Include="AC4\CLAssassin.cpp" />
+    <ClCompile Include="AC4\CollisionFilterInfo.cpp" />
+    <ClCompile Include="AC4\DebugTask.cpp" />
+    <ClCompile Include="AC4\DirectDataAccess.cpp" />
+    <ClCompile Include="AC4\DynamicProperties.cpp" />
+    <ClCompile Include="AC4\EconomicSystemSettings.cpp" />
+    <ClCompile Include="AC4\CustomClasses.cpp" />
+    <ClCompile Include="AC4\FastLoadSerializer.cpp" />
+    <ClCompile Include="AC4\Fire.cpp" />
+    <ClCompile Include="AC4\fsm_assassintask.cpp" />
+    <ClCompile Include="AC4\Global.cpp" />
+    <ClCompile Include="AC4\GraphicObject.cpp" />
+    <ClCompile Include="AC4\HandleManager.cpp" />
+    <ClCompile Include="AC4\Hierarchy.cpp" />
+    <ClCompile Include="AC4\HookMath.cpp" />
+    <ClCompile Include="AC4\ICameraTransition.cpp" />
+    <ClCompile Include="AC4\IESrv.cpp" />
+    <ClCompile Include="AC4\InventoryContainer.cpp" />
+    <ClCompile Include="AC4\Log.cpp" />
+    <ClCompile Include="AC4\Material.cpp" />
+    <ClCompile Include="AC4\Memory.cpp" />
+    <ClCompile Include="AC4\MissionManager.cpp" />
+    <ClCompile Include="AC4\ObjectBlockAllocator.cpp" />
+    <ClCompile Include="AC4\ObjectManager.cpp" />
+    <ClCompile Include="AC4\PadManager.cpp" />
+    <ClCompile Include="AC4\PlayerProgressionManager.cpp" />
+    <ClCompile Include="AC4\SaveGameManager.cpp" />
+    <ClCompile Include="AC4\Scimitar\DataLayer.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\AI\AbstractEntityAI.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\AI\AIActor.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\AI\AIEntityHelper.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\AI\Human.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\ActionComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\AIComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\BipedComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\CharacterController.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\Component.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\GameplayCoordinatorComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\GuidanceSystemComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\LiteRagdollComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\PhysicComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\SkeletonComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Components\VisualComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Entity.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdoll.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdollCapsule.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdollExternalCapsule.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Skeleton\Bone.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Skeleton\BoneHandle.cpp" />
+    <ClCompile Include="AC4\Scimitar\Entity\Skeleton\BoneModifier.cpp" />
+    <ClCompile Include="AC4\Scimitar\EntityBuilder.cpp" />
+    <ClCompile Include="AC4\Scimitar\GameBootstrap.cpp" />
+    <ClCompile Include="AC4\Scimitar\ICustomShaderSetup.cpp" />
+    <ClCompile Include="AC4\Scimitar\LoadingThread.cpp" />
+    <ClCompile Include="AC4\Scimitar\Navigation\NavFlowManager.cpp" />
+    <ClCompile Include="AC4\Scimitar\Navigation\NavInfoManager.cpp" />
+    <ClCompile Include="AC4\Scimitar\Navigation\NavMeshManager.cpp" />
+    <ClCompile Include="AC4\Scimitar\ObjectShape.cpp" />
+    <ClCompile Include="AC4\Scimitar\Statechart.cpp" />
+    <ClCompile Include="AC4\Scimitar\UIButtonTranslation.cpp" />
+    <ClCompile Include="AC4\Scimitar\Universe\DataLayerManager.cpp" />
+    <ClCompile Include="AC4\Scimitar\Universe\LoadingScreenComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\Universe\LocalizationManager.cpp" />
+    <ClCompile Include="AC4\Scimitar\Universe\SceneManager.cpp" />
+    <ClCompile Include="AC4\Scimitar\Universe\UniverseComponent.cpp" />
+    <ClCompile Include="AC4\Scimitar\World\NavalManager.cpp" />
+    <ClCompile Include="AC4\Scimitar\World\World.cpp" />
+    <ClCompile Include="AC4\Scimitar\World\WorldComponent.cpp" />
+    <ClCompile Include="AC4\scimitarCommandLineOptions.cpp" />
+    <ClCompile Include="AC4\SystemStateManager.cpp" />
+    <ClCompile Include="AC4\Time.cpp" />
+    <ClCompile Include="AC4\UIInventoryContext.cpp" />
+    <ClCompile Include="AC4\Utils.cpp" />
+    <ClCompile Include="AC4\ViewSurface.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AC4\AbstractGameplayCoordinator.h" />
+    <ClInclude Include="AC4\AbstractInventoryOwner.h" />
+    <ClInclude Include="AC4\ACHook.h" />
+    <ClInclude Include="AC4\ActionKit.h" />
+    <ClInclude Include="AC4\ActionSetPlayerEntityBuilder.h" />
+    <ClInclude Include="AC4\BinaryTools\BinaryReader.h" />
+    <ClInclude Include="AC4\BinaryTools\BinaryWriter.h" />
+    <ClInclude Include="AC4\Camera2.h" />
+    <ClInclude Include="AC4\CameraManager2.h" />
+    <ClInclude Include="AC4\BaseTypes.h" />
+    <ClInclude Include="AC4\CLAssassin.h" />
+    <ClInclude Include="AC4\CollisionFilterInfo.h" />
+    <ClInclude Include="AC4\CoreTypes.h" />
+    <ClInclude Include="AC4\DebugTask.h" />
+    <ClInclude Include="AC4\DirectDataAccess.h" />
+    <ClInclude Include="AC4\DynamicProperties.h" />
+    <ClInclude Include="AC4\EconomicSystemSettings.h" />
+    <ClInclude Include="AC4\CustomClasses.h" />
+    <ClInclude Include="AC4\FastLoadSerializer.h" />
+    <ClInclude Include="AC4\Fire.h" />
+    <ClInclude Include="AC4\fsm_assassintask.h" />
+    <ClInclude Include="AC4\GameEnums.h" />
+    <ClInclude Include="AC4\GameTypes.h" />
+    <ClInclude Include="AC4\Global.h" />
+    <ClInclude Include="AC4\GraphicObject.h" />
+    <ClInclude Include="AC4\GraphicsTypes.h" />
+    <ClInclude Include="AC4\HandleManager.h" />
+    <ClInclude Include="AC4\Hierarchy.h" />
+    <ClInclude Include="AC4\HookMath.h" />
+    <ClInclude Include="AC4\ICameraTransition.h" />
+    <ClInclude Include="AC4\IESrv.h" />
+    <ClInclude Include="AC4\InventoryContainer.h" />
+    <ClInclude Include="AC4\Log.h" />
+    <ClInclude Include="AC4\Material.h" />
+    <ClInclude Include="AC4\Memory.h" />
+    <ClInclude Include="AC4\MenuManager.h" />
+    <ClInclude Include="AC4\MissionManager.h" />
+    <ClInclude Include="AC4\ObjectBlockAllocator.h" />
+    <ClInclude Include="AC4\ObjectManager.h" />
+    <ClInclude Include="AC4\PadManager.h" />
+    <ClInclude Include="AC4\PlayerProgressionManager.h" />
+    <ClInclude Include="AC4\SaveGameManager.h" />
+    <ClInclude Include="AC4\Scimitar\DataLayer.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\AI\AbstractEntityAI.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\AI\AIActor.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\AI\AIEntityHelper.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\AI\Human.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\ActionComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\AIComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\BipedComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\CharacterController.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\Component.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\GameplayCoordinatorComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\GuidanceSystemComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\LiteRagdollComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\PhysicComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\SkeletonComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Components\VisualComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Entity.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdoll.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdollCapsule.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\LiteRagdoll\LiteRagdollExternalCapsule.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Skeleton\Bone.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Skeleton\BoneHandle.h" />
+    <ClInclude Include="AC4\Scimitar\Entity\Skeleton\BoneModifier.h" />
+    <ClInclude Include="AC4\Scimitar\EntityBuilder.h" />
+    <ClInclude Include="AC4\Scimitar\GameBootstrap.h" />
+    <ClInclude Include="AC4\Scimitar\ICustomShaderSetup.h" />
+    <ClInclude Include="AC4\Scimitar\LoadingThread.h" />
+    <ClInclude Include="AC4\Scimitar\Navigation\NavFlowManager.h" />
+    <ClInclude Include="AC4\Scimitar\Navigation\NavInfoManager.h" />
+    <ClInclude Include="AC4\Scimitar\Navigation\NavMeshManager.h" />
+    <ClInclude Include="AC4\Scimitar\ObjectShape.h" />
+    <ClInclude Include="AC4\Scimitar\Statechart.h" />
+    <ClInclude Include="AC4\Scimitar\UIButtonTranslation.h" />
+    <ClInclude Include="AC4\Scimitar\Universe\DataLayerManager.h" />
+    <ClInclude Include="AC4\Scimitar\Universe\LoadingScreenComponent.h" />
+    <ClInclude Include="AC4\Scimitar\Universe\LocalizationManager.h" />
+    <ClInclude Include="AC4\Scimitar\Universe\SceneManager.h" />
+    <ClInclude Include="AC4\Scimitar\Universe\UniverseComponent.h" />
+    <ClInclude Include="AC4\Scimitar\World\NavalManager.h" />
+    <ClInclude Include="AC4\Scimitar\World\World.h" />
+    <ClInclude Include="AC4\Scimitar\World\WorldComponent.h" />
+    <ClInclude Include="AC4\scimitarCommandLineOptions.h" />
+    <ClInclude Include="AC4\SystemStateManager.h" />
+    <ClInclude Include="AC4\SharedData.h" />
+    <ClInclude Include="AC4\Time.h" />
+    <ClInclude Include="AC4\UIInventoryContext.h" />
+    <ClInclude Include="AC4\Utils.h" />
+    <ClInclude Include="AC4\ViewSurface.h" />
+    <ClInclude Include="AC4\WhiteRoomManager.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

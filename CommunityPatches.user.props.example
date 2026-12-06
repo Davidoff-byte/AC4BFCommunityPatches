@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy to CommunityPatches.user.props (ignored by git) to have every build copied into the game folder -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <CPGameDir>C:\Program Files\Ubisoft Game Launcher\games\Assassin's Creed IV Black Flag</CPGameDir>
+  </PropertyGroup>
+</Project>

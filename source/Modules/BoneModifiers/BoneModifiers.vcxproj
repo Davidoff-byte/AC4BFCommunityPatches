@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{67F9F275-2B0A-4048-BC2A-00928FDCC412}</ProjectGuid>
+    <RootNamespace>BoneModifiers</RootNamespace>
+    <ProjectName>BoneModifiers</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\build\Common.props" />
+  <Import Project="..\..\..\build\Module.props" />
+  <PropertyGroup>
+    <TargetName>BoneModifiers</TargetName>
+    <OutDir>$(CPBinDir)$(CPDeploySubDir)\</OutDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="BasicModifiers.cpp" />
+    <ClCompile Include="BoneModifiers.cpp" />
+    <ClCompile Include="Common.cpp" />
+    <ClCompile Include="DynamicModifiers.cpp" />
+    <ClCompile Include="Pendulum.cpp" />
+    <ClCompile Include="PoseModifiers.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="BoneModifiers.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

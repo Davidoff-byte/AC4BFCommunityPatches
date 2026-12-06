@@ -1,0 +1,12 @@
+DominoScript 1
+Name Variable Delay Test
+Start 40 80
+Variable Seconds 10:3
+Node 1 EagleVisionOperator 300 40
+Node 2 DelayOperator 300 200
+Pin 2 DelayInSeconds In
+VariableNode 3 Seconds 40 260
+Link 0 Start 1 Start
+Link 0 Start 2 Start
+Link 2 Finished 1 Stop
+DataLink 3 Value 2 DelayInSeconds

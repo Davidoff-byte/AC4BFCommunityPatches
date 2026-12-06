@@ -1,0 +1,67 @@
+# PhysX effects
+#
+# Which particle systems spawn APEX (PhysX) smoke and fire. Read when the game starts.
+#
+# Type<n> = <effect package>, <keep alive distance>, <one effect per particle system 0/1>
+#   The effect is released once the camera is further than the keep alive distance (never below
+#   SpawnDistance in config\PhysX.ini + 5)
+#   Types 3, 4, 5 and 10 are the ship cannon types the game tags but never spawns. Packages are the acbf_*
+#   names in turbulencemedia\EffectPackageEffectPackagesDatabase.apb:
+#   acbf_gunshot, acbf_musket, acbf_fc_musket, acbf_smokebomb, acbf_fc_smokebomb, acbf_portable_cannon,
+#   acbf_smoothbore_gun, acbf_precision_shooter, acbf_the_dragoon, acbf_fire, acbf_fire_GRID, acbf_chimney,
+#   acbf_chimney_wide
+#   The game's own types: 1 gunshot, 2 musket, 6 smokebomb, 7 fire, 8 chimney, 9 wide chimney, 12 smokebomb,
+#   13 hides the emitter's normal particles while the effect plays
+#
+# <ParticleSystem id> = <emitter types>
+#   One value per emitter in order, - keeps the game's value, a single value applies to every emitter.
+#   Ids are in the game file list. LogParticleSystems in config\PhysX.ini logs every particle system as it loads
+#   with its emitter count and current types.
+
+# Ship cannons. The game tags GFX_Cannon_Shot_NG (emitter 0 = 3, 1 = 4, 2-5 = 10) and
+# GFX_Cannon_Shot_SmokeAfter_NG (emitter 0 = 5), there is no cannon muzzle package so the musket one is used.
+# Every effect is a separate PhysX actor, keep it to one muzzle effect per cannon or a broadside overloads APEX
+Type3 = none
+Type4 = acbf_portable_cannon, 60, 0    # touch hole jet
+Type5 = acbf_smokebomb, 60, 0          # lingering smoke after the shot
+Type10 = acbf_musket, 60, 0            # muzzle smoke
+
+0x781DC6B56 = 0, 4, 10, 0, 0, 0        # GFX_Cannon_Shot_NG, touch hole jet on emitter 1, muzzle smoke on emitter 2
+
+# Other cannon blasts, muzzle smoke on the first emitter only
+0xEA8980B9F = 10, -  # GFX_Naval_CanonHeavyShot
+0xEA8980BB2 = 10, -  # GFX_Naval_CanonHeavyShot_B
+0xEA8980BCC = 10, -  # GFX_Naval_CanonHeavyShot_C
+0x1B8245452 = 10, -  # GFX_Cannon_Blast_EnemyShip
+0x7529CAC80 = 10, -  # GFX_Fort_HeavyTowerCannon_Blast
+0x7529CBC4C = 10, -  # GFX_Fort_HeavyWallCannon_Blast
+0x7529C9D9C = 10, -  # GFX_Fort_MortarCannon_Blast
+0xBBA4329E7 = 10, -  # GFX_SuperShips_MortarCannon_Blast
+0x138916DD5 = 10, -  # GFX_SwivelGun_Blast_Aquila
+
+# Fires, 7 spawns acbf_fire, the game spawns one per particle system
+0x80EDFD1C1 = 7    # GFX_GEN_Torchfire_Particles
+0x8DD867E88 = 7    # GFX_AVE_Torch_flame_01
+0xBA322DDCE = 7    # GFX_Particles_FireTorchSmall_TikiTorch_Light_01A
+0xA56C6B8BA = 7    # GFX_Particles_FireTorchSmall_TikiTorch_Light_01A_Cycle
+0xA2BC281FB = 7    # GFX_Particles_FireTorch_Big_TikiTorch_Light_01A_Cycle
+0xA2BC2817E = 7    # GFX_Particles_FireTorchSmall_MetalWallChandelier_01A
+0xA2BC281A4 = 7    # GFX_Particles_FireTorchSmall_MetalWallChandelier_01A_Cycle
+0xC1D3ECB55 = 7    # DLC_CN_GFX_TikiTorcheFire
+0x8A62ED732 = 7    # FireCampNG
+0x98082BC56 = 7    # GFX_CampFire_Med
+0x73559C8C1 = 7    # GFX_CampFire_Med_01A
+0x8136656A1 = 7    # GFX_Campfire_Small
+0xC343E9C71 = 7    # DLC_CN_GFX_CampFire_Fire_Med_01A
+0x934FCF58C = 7    # GFX_CAR_F_Barrel_003_A_Fire
+0x9348E993B = 7    # GFX_CAR_F_Cart_01A_Fire
+0x934FCF690 = 7    # GFX_CAR_F_CrateGroup_01_A_Fire
+0xD84398F6B = 7    # GFX_CAR_F_CrateGroup_01_A_Fire_Exterior
+0x93FD52DC5 = 7    # GFX_CAR_F_Scaffolding_01_Fire
+0xD3CF9EAD4 = 7    # GFX_CAR_F_Stack_01A_Fire_NG
+0x9484B54D5 = 7    # GFX_CAR_F_StarterCratePile_01A_Fire
+0x9489C6688 = 7    # GFX_Fire_Flames_Ground
+0xD84398DD7 = 7    # GFX_Fire_Flames_Ground_Exterior
+0x949B8924B = 7    # GFX_Fire_ShortFlames
+0x82FFB6747 = 7    # GFX_HideOut_Fire
+0xD5D7498B9 = 7    # GFX_FloatingBarel_Fire

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{607C32AA-3055-452F-A6F2-767B388AAB9A}</ProjectGuid>
+    <RootNamespace>Inspector</RootNamespace>
+    <ProjectName>Inspector</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\build\Common.props" />
+  <Import Project="..\..\..\build\Module.props" />
+  <PropertyGroup>
+    <TargetName>Inspector</TargetName>
+    <OutDir>$(CPBinDir)$(CPDeploySubDir)\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- Compiled shader headers (Shaders\*.hlsl) -->
+      <AdditionalIncludeDirectories>$(IntDir)Shaders;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <FxCompile>
+      <EntryPointName>main</EntryPointName>
+      <ShaderModel>4.0</ShaderModel>
+      <VariableName>g_%(Filename)</VariableName>
+      <HeaderFileOutput>$(IntDir)Shaders\%(Filename).h</HeaderFileOutput>
+      <ObjectFileOutput>$(IntDir)Shaders\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Inspector.cpp" />
+    <ClCompile Include="DebugDraw.cpp" />
+    <ClCompile Include="EntitiesPanel.cpp" />
+    <ClCompile Include="GameView.cpp" />
+    <ClCompile Include="GuiHelpers.cpp" />
+    <ClCompile Include="PropertyInspector.cpp" />
+    <ClCompile Include="Reflection.cpp" />
+    <ClCompile Include="Renderer.cpp" />
+    <ClCompile Include="Screenshot.cpp" />
+  </ItemGroup>
+  <!-- zlib (external/zlib), only inflate and crc32 for the hash list -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(CPRootDir)external\zlib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\..\external\zlib\adler32.c;..\..\..\external\zlib\crc32.c;..\..\..\external\zlib\inffast.c;..\..\..\external\zlib\inflate.c;..\..\..\external\zlib\inftrees.c;..\..\..\external\zlib\uncompr.c;..\..\..\external\zlib\zutil.c">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <ConformanceMode>false</ConformanceMode>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="DebugDraw.h" />
+    <ClInclude Include="GameView.h" />
+    <ClInclude Include="GuiHelpers.h" />
+    <ClInclude Include="InspectorModule.h" />
+    <ClInclude Include="PropertyInspector.h" />
+    <ClInclude Include="Reflection.h" />
+    <ClInclude Include="Renderer.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Shaders\DebugDrawVS.hlsl">
+      <ShaderType>Vertex</ShaderType>
+    </FxCompile>
+    <FxCompile Include="Shaders\DebugDrawPS.hlsl">
+      <ShaderType>Pixel</ShaderType>
+    </FxCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

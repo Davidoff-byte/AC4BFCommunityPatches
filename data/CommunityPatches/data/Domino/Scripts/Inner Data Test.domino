@@ -1,0 +1,34 @@
+DominoScript 1
+Name Inner Data Test
+Start 40 80
+Owner player
+Variable Seconds 10:4
+Variable Elapsed 10:0
+Node 1 EmbeddedScriptOperator 300 60
+Node 2 EagleVisionOperator 600 60
+Node 3 DelayOperator 600 220
+Value 3 d:DelayInSeconds 3
+VariableNode 4 Seconds 40 220
+VariableNode 5 Elapsed 600 380
+Link 0 Start 1 In
+Link 1 Out 2 Start
+Link 1 Out 3 Start
+Link 3 Finished 2 Stop
+DataLink 4 Value 1 Seconds
+DataLink 1 Elapsed 5 Value
+Scope 1
+Start 40 80
+End 600 80
+Input In
+Output Out
+Data Seconds In 10:1
+Data Elapsed Out 10:0
+Node 1 DelayOperator 300 60
+Value 1 o:EnableDataOutputs 1
+Pin 1 DelayInSeconds In
+Pin 1 ElapsedSeconds Out
+Link 0 In 1 Start
+Link 1 Finished -1 Out
+DataLink 0 Seconds 1 DelayInSeconds
+DataLink 1 ElapsedSeconds -1 Elapsed
+EndScope

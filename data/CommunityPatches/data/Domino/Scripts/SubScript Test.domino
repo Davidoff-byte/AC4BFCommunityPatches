@@ -1,0 +1,16 @@
+DominoScript 1
+Name SubScript Test
+Start 40 80
+Owner player
+Variable Seconds 10:4
+Variable Elapsed 10:0
+Node 1 DominoSubScriptOperator 300 60
+SubScript 1 SubScript Delay
+Node 2 EagleVisionOperator 600 60
+VariableNode 3 Seconds 40 220
+VariableNode 4 Elapsed 600 220
+Link 0 Start 1 Start
+Link 0 Start 2 Start
+Link 1 Done 2 Stop
+DataLink 3 Value 1 Seconds
+DataLink 1 Elapsed 4 Value

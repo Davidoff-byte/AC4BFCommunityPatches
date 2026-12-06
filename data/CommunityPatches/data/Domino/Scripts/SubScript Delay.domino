@@ -1,0 +1,16 @@
+DominoScript 1
+Name SubScript Delay
+Start 40 80
+Owner player
+End 600 80
+Output Done
+Data Seconds In 10:1
+Data Elapsed Out 10:0
+Node 1 DelayOperator 300 60
+Value 1 o:EnableDataOutputs 1
+Pin 1 DelayInSeconds In
+Pin 1 ElapsedSeconds Out
+Link 0 Start 1 Start
+Link 1 Finished -1 Done
+DataLink 0 Seconds 1 DelayInSeconds
+DataLink 1 ElapsedSeconds -1 Elapsed

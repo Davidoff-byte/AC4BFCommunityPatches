@@ -1,0 +1,12 @@
+DominoScript 1
+Name Move Player Forward
+Start 40 80
+Owner player
+# PositionOperation 2 = LocalOffset: TargetPosition is turned by the entity's orientation and added to its position,
+# entities face +Y. OrientationOperation 5 = None, the orientation is kept.
+Node 1 SetEntityPositionOperator 300 60
+Value 1 o:PositionOperation 2
+Value 1 o:OrientationOperation 5
+Value 1 d:Entity player
+Value 1 d:TargetPosition 13:0 1 0 0
+Link 0 Start 1 In

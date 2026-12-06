@@ -1,0 +1,22 @@
+DominoScript 1
+Name Embedded Script Test
+Start 40 80
+Owner player
+Node 1 EmbeddedScriptOperator 240 60
+Node 2 EagleVisionOperator 520 60
+Node 3 DelayOperator 520 200
+Value 3 d:DelayInSeconds 3
+Link 0 Start 1 In
+Link 1 Out 2 Start
+Link 1 Out 3 Start
+Link 3 Finished 2 Stop
+Scope 1
+Start 40 80
+End 520 80
+Input In
+Output Out
+Node 1 DelayOperator 260 60
+Value 1 d:DelayInSeconds 2
+Link 0 In 1 Start
+Link 1 Finished -1 Out
+EndScope

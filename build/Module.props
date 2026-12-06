@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings for module projects, imported after Common.props. Modules use the ImGui exported by CommunityPatches.dll
+     and the game types from the SDK (#include <AC4/...>), linked statically and only where used. -->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <CPDeploySubDir>CommunityPatches\modules</CPDeploySubDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>IMGUI_API=__declspec(dllimport);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(CPRootDir)external\imgui;$(CPRootDir)sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <!-- Links CommunityPatches.lib and builds the core first -->
+    <ProjectReference Include="$(CPRootDir)source\Core\Core.vcxproj">
+      <Project>{8A4E2D51-0C7B-4F3A-A6E9-5D1F7B2C9E34}</Project>
+    </ProjectReference>
+    <!-- Links AC4SDK.lib -->
+    <ProjectReference Include="$(CPRootDir)sdk\SDK.vcxproj">
+      <Project>{E2772C89-D0A3-44FB-A355-AFD990C7BACB}</Project>
+    </ProjectReference>
+  </ItemGroup>
+</Project>

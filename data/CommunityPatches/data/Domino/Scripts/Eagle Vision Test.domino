@@ -1,0 +1,9 @@
+DominoScript 1
+Name Eagle Vision Test
+Start 40 80
+Node 1 EagleVisionOperator 260 40
+Node 2 DelayOperator 260 200
+Value 2 d:DelayInSeconds 5
+Link 0 Start 1 Start
+Link 0 Start 2 Start
+Link 2 Finished 1 Stop

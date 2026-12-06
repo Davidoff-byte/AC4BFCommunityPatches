@@ -1,0 +1,23 @@
+DominoScript 1
+Name For Loop Test
+Start 40 80
+Owner player
+Node 1 ForLoopOperator 240 60
+Value 1 d:Count 3
+Node 2 EagleVisionOperator 520 60
+Link 0 Start 1 Start
+Link 1 Done 2 Start
+Scope 1
+Start 40 80
+End 760 80
+Node 1 EagleVisionOperator 260 40
+Node 2 DelayOperator 260 200
+Value 2 d:DelayInSeconds 1
+Node 3 DelayOperator 520 200
+Value 3 d:DelayInSeconds 0.5
+Link 0 Start 1 Start
+Link 0 Start 2 Start
+Link 2 Finished 1 Stop
+Link 2 Finished 3 Start
+Link 3 Finished -1 Loop
+EndScope

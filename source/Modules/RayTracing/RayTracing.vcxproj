@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{361E5DF5-B626-405D-9BC0-47EE9F6C1AA4}</ProjectGuid>
+    <RootNamespace>RayTracing</RootNamespace>
+    <ProjectName>RayTracing</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\..\build\Common.props" />
+  <Import Project="..\..\..\build\Module.props" />
+  <PropertyGroup>
+    <TargetName>RayTracing</TargetName>
+    <OutDir>$(CPBinDir)$(CPDeploySubDir)\</OutDir>
+    <FxcPath>$(WindowsSdkDir)bin\$(TargetPlatformVersion)\x64\fxc.exe</FxcPath>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- Shaders*.h are generated from Shaders\Shadows.hlsl -->
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="AlphaTextures.cpp" />
+    <ClCompile Include="Bridge.cpp" />
+    <ClCompile Include="Capture.cpp" />
+    <ClCompile Include="RayTracing.cpp" />
+    <ClCompile Include="ShadowMask.cpp" />
+    <ClCompile Include="Shadows.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AlphaTextures.h" />
+    <ClInclude Include="Bridge.h" />
+    <ClInclude Include="Capture.h" />
+    <ClInclude Include="PointerMap.h" />
+    <ClInclude Include="ShadowMask.h" />
+    <ClInclude Include="Shadows.h" />
+    <ClInclude Include="Shared\Protocol.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="Shaders\Shadows.hlsl">
+      <Message>fxc %(Filename)%(Extension)</Message>
+      <Command>"$(FxcPath)" /nologo /O3 /T vs_5_0 /E FullscreenVS /Vn ShadowsVS /Fh "$(IntDir)ShadowsVS.h" "%(FullPath)" || exit 1
+"$(FxcPath)" /nologo /O3 /T ps_5_0 /E PrepassPS /Vn ShadowsPrepassPS /Fh "$(IntDir)ShadowsPrepassPS.h" "%(FullPath)" || exit 1
+"$(FxcPath)" /nologo /O3 /T ps_5_0 /E CompositePS /Vn ShadowsCompositePS /Fh "$(IntDir)ShadowsCompositePS.h" "%(FullPath)" || exit 1</Command>
+      <Outputs>$(IntDir)ShadowsVS.h;$(IntDir)ShadowsPrepassPS.h;$(IntDir)ShadowsCompositePS.h</Outputs>
+      <BuildInParallel>false</BuildInParallel>
+    </CustomBuild>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+*.user.props
+!CommunityPatches.user.props.example

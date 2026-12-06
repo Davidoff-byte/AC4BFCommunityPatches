@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8A4E2D51-0C7B-4F3A-A6E9-5D1F7B2C9E34}</ProjectGuid>
+    <RootNamespace>Core</RootNamespace>
+    <ProjectName>Core</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries>
+    <UseDebugLibraries Condition="'$(Configuration)'=='Release'">false</UseDebugLibraries>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="..\..\build\Common.props" />
+  <PropertyGroup>
+    <TargetName>CommunityPatches</TargetName>
+    <CPDeploySubDir>CommunityPatches</CPDeploySubDir>
+    <OutDir>$(CPBinDir)$(CPDeploySubDir)\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- ImGui is compiled into the core and exported, modules import it through CommunityPatches.lib -->
+      <PreprocessorDefinitions>IMGUI_API=__declspec(dllexport);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <!-- sdk only for the game type definitions (CustomClasses.cpp), the core doesn't link the SDK -->
+      <AdditionalIncludeDirectories>$(CPRootDir)external\imgui;$(CPRootDir)external\imgui\backends;$(CPRootDir)sdk;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="Config.cpp" />
+    <ClCompile Include="CustomClasses.cpp" />
+    <ClCompile Include="Gui.cpp" />
+    <ClCompile Include="Log.cpp" />
+    <ClCompile Include="Modules.cpp" />
+    <ClCompile Include="Patch.cpp" />
+    <ClCompile Include="Theme.cpp" />
+    <ClInclude Include="Config.h" />
+    <ClInclude Include="Core.h" />
+    <ClInclude Include="CustomClasses.h" />
+    <ClInclude Include="GameInput.h" />
+    <ClInclude Include="Gui.h" />
+    <ClInclude Include="Log.h" />
+    <ClInclude Include="Modules.h" />
+    <ClInclude Include="Patch.h" />
+    <ClInclude Include="Theme.h" />
+    <ClInclude Include="..\..\include\CommunityPatches\API.h" />
+    <ClInclude Include="..\..\include\CommunityPatches\Module.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="..\..\external\imgui\imgui.cpp">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\external\imgui\imgui_demo.cpp">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\external\imgui\imgui_draw.cpp">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\external\imgui\imgui_tables.cpp">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\external\imgui\imgui_widgets.cpp">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="..\..\external\imgui\backends\imgui_impl_dx11.cpp">
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <!-- data\ mirrors the game folder, module data files (CommunityPatches\data\...) are copied with the core -->
+  <Target Name="CPCopyData" AfterTargets="Build">
+    <ItemGroup>
+      <CPDataFiles Include="$(CPRootDir)data\**\*" Exclude="$(CPRootDir)data\**\.gitkeep" />
+    </ItemGroup>
+    <!-- Batched on RecursiveDir instead of an item transform, the transform's quotes break on paths with an apostrophe -->
+    <Copy SourceFiles="@(CPDataFiles)" DestinationFolder="$(CPBinDir)%(CPDataFiles.RecursiveDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(CPDataFiles)" DestinationFolder="$(CPGameDir)\%(CPDataFiles.RecursiveDir)" SkipUnchangedFiles="true" Condition="'$(CPGameDir)' != ''" />
+  </Target>
+</Project>
