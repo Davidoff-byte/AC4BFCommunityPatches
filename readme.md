@@ -4,6 +4,8 @@ Modular fixes for Assassin's Creed IV Black Flag.
 
 This project was AI assisted, based on Kamzik123's handmade AC4Tweaker code.
 
+AI was used to port the AC4Tweaker code into the individual modules and assisted with creating the core. It was also used to help reverse engineer certain functions of the game. The PhysX, Raytracing and Domino modules are pretty much fully vibe-coded.
+
 ## Game folder layout
 
 ```
