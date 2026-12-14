@@ -33,6 +33,7 @@ namespace
 		float CampfireRadius = 5.0f;
 		float CampfirePerSec = 0.04f;
 		float CampfireCombatDelay = 6.0f;
+		uint32_t PadDrink = 0x0002;
 		int FlaskMax = 3;
 		int CargoPerFlask = 0;
 		float RumHeal = 0.5f;
@@ -86,6 +87,7 @@ namespace
 		s.CampfireRadius = cp::Config::GetFloat("Campfire", "Radius", 5.0f);
 		s.CampfirePerSec = cp::Config::GetFloat("Campfire", "HealPerSecond", 0.04f);
 		s.CampfireCombatDelay = cp::Config::GetFloat("Campfire", "DelayAfterHit", 6.0f);
+		s.PadDrink = static_cast<uint32_t>(GetHex("Rum", "PadDrink", 0x0002));
 		s.FlaskMax = cp::Config::GetInt("Rum", "Flasks", 3);
 		s.CargoPerFlask = cp::Config::GetInt("Rum", "CargoPerFlask", 0);
 		s.RumHeal = cp::Config::GetFloat("Rum", "Heal", 0.5f);
@@ -1301,6 +1303,75 @@ namespace
 		return pid == GetCurrentProcessId() && ((GetAsyncKeyState('W') | GetAsyncKeyState('A') | GetAsyncKeyState('S') | GetAsyncKeyState('D')) & 0x8000);
 	}
 
+	// ------------------------------------------------------------------ controller
+	// XInput, the game's own xinput1_3.dll. PadDrink is an XINPUT_GAMEPAD button mask (plus 0x10000 LT / 0x20000 RT past
+	// half travel), every bit held. The drink runs once when the whole mask goes down, while the game window is focused.
+
+	namespace Pad
+	{
+		struct State
+		{
+			DWORD Packet;
+			WORD Buttons;
+			BYTE LeftTrigger;
+			BYTE RightTrigger;
+			SHORT Sticks[4];
+		};
+
+		DWORD(WINAPI* GetState)(DWORD, State*) = nullptr;
+		bool Tried = false;
+		bool WasDown = false;
+
+		uint32_t Buttons()
+		{
+			if (!Tried)
+			{
+				Tried = true;
+
+				for (const char* name : { "xinput1_3.dll", "xinput1_4.dll", "xinput9_1_0.dll" })
+				{
+					HMODULE module = GetModuleHandleA(name);
+					module = module ? module : LoadLibraryA(name);
+
+					if (module && (GetState = reinterpret_cast<DWORD(WINAPI*)(DWORD, State*)>(GetProcAddress(module, "XInputGetState"))) != nullptr)
+					{
+						break;
+					}
+				}
+			}
+
+			if (!GetState)
+			{
+				return 0;
+			}
+
+			for (DWORD i = 0; i < 4; i++)
+			{
+				State state = {};
+
+				if (GetState(i, &state) == ERROR_SUCCESS)
+				{
+					return state.Buttons | (state.LeftTrigger > 127 ? 0x10000u : 0) | (state.RightTrigger > 127 ? 0x20000u : 0);
+				}
+			}
+
+			return 0;
+		}
+	}
+
+	bool GameFocused()
+	{
+		HWND foreground = GetForegroundWindow();
+		DWORD pid = 0;
+
+		if (foreground)
+		{
+			GetWindowThreadProcessId(foreground, &pid);
+		}
+
+		return pid == GetCurrentProcessId();
+	}
+
 	void Tick()
 	{
 		if (!Settings.Enabled)
@@ -1402,6 +1473,15 @@ namespace
 		{
 			FireAccumulator = 0.0f;
 		}
+
+		bool padDown = Settings.PadDrink && !cp::Gui::IsOpen() && GameFocused() && (Pad::Buttons() & Settings.PadDrink) == Settings.PadDrink;
+
+		if (padDown && !Pad::WasDown)
+		{
+			InterlockedExchange(&DrinkPending, 1);
+		}
+
+		Pad::WasDown = padDown;
 
 		if (InterlockedExchange(&DrinkPending, 0))
 		{
@@ -1666,6 +1746,16 @@ namespace
 
 		ImGui::SeparatorText("Rum flasks");
 		IntDrag("Flasks", "Rum", "Flasks", &s.FlaskMax, 1, 12);
+		ImGui::SetNextItemWidth(150.0f);
+
+		if (ImGui::InputScalar("Controller drink", ImGuiDataType_U32, &s.PadDrink, nullptr, nullptr, "%X", ImGuiInputTextFlags_CharsHexadecimal))
+		{
+			char text[16];
+			sprintf_s(text, "0x%X", s.PadDrink);
+			cp::Config::SetString("Rum", "PadDrink", text);
+		}
+
+		cp::Gui::HelpMarker("XInput button mask, every button held (combos work), 0 = none. D-pad up 1, down 2, left 4, right 8, Back 20, L3 40, R3 80, LB 100, RB 200, A 1000, B 2000, X 4000, Y 8000, LT 10000, RT 20000. The keyboard key is the Drink keybind.");
 		FloatDrag("Heal per flask", "Rum", "Heal", &s.RumHeal, 0.01f, 0.0f, 1.0f);
 		cp::Gui::HelpMarker("Fraction of max health.");
 		FloatDrag("Cooldown", "Rum", "Cooldown", &s.RumCooldown, 0.1f, 0.0f, 60.0f, "%.1f s");
