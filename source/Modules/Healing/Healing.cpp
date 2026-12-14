@@ -10,14 +10,14 @@
 // Campfire: standing within Radius of a campfire prop heals HealPerSecond of max health, DelayAfterHit seconds after the
 // last hit. Campfire and rum barrel props are matched by their Visual mesh id, data\Healing\Props.txt.
 
-#include <CommunityPatches/Module.h>
+#include <CommunityPatches/HumanUpdate.h>
 #include <Windows.h>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 
-CP_MODULE("Healing", "1.0.0", CP_CATEGORY_OTHER, "Rum flasks with a drink key and HUD, tavern drinks and campfires heal the player")
+CP_MODULE("Healing", "1.0.0", "Gameplay", "Rum flasks with a drink key and HUD, tavern drinks and campfires heal the player")
 
 namespace
 {
@@ -1568,11 +1568,8 @@ namespace
 	}
 
 	// ------------------------------------------------------------------ pump: Human update
-	// sub_16FA7D0 (Human update) calls sub_16BC160 (its only caller) at 0x16FAA43 with ecx = the Human, on every path. It
-	// runs for every Human and on several threads, only the player's runs the tick.
-
-	constexpr uintptr_t HumanUpdateCallAddr = 0x16FAA43;
-	uintptr_t HumanUpdateOriginal = 0;
+	// cp::HumanUpdate (the call to sub_16BC160 at 0x16FAA43). It runs for every Human and on several threads, only the
+	// player's runs the tick.
 
 	void __cdecl Pump(uint32_t human)
 	{
@@ -1610,21 +1607,6 @@ namespace
 		}
 
 		InterlockedExchange(&InTick, 0);
-	}
-
-	__declspec(naked) void HumanUpdateStub()
-	{
-		__asm
-		{
-			pushad
-			pushfd
-			push ecx
-			call Pump
-			add esp, 4
-			popfd
-			popad
-			jmp dword ptr [HumanUpdateOriginal]
-		}
 	}
 
 	// ------------------------------------------------------------------ keybinds
@@ -1866,12 +1848,8 @@ bool ModuleLoad()
 		return false;
 	}
 
-	HumanUpdateOriginal = reinterpret_cast<uintptr_t>(cp::Patch::Call(HumanUpdateCallAddr, &HumanUpdateStub));
-
-	if (!HumanUpdateOriginal)
+	if (!cp::HumanUpdate::Add(Pump))
 	{
-		cp::LogError("Human update hook not installed");
-
 		return false;
 	}
 
