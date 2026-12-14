@@ -1412,7 +1412,10 @@ bool ModuleLoad()
 
 	for (auto& check : checks)
 	{
-		if (!BytesAre(check.Address, check.Bytes, sizeof(check.Bytes)))
+		// The Combat module hooks the animation play function with a 6 byte jump, the rest must still be the game's
+		bool hooked = check.Address == PlayAliasAddr && ReadOr<uint8_t>(PlayAliasAddr, 0) == 0xE9 && BytesAre(PlayAliasAddr + 6, check.Bytes + 6, 2);
+
+		if (!hooked && !BytesAre(check.Address, check.Bytes, sizeof(check.Bytes)))
 		{
 			cp::LogError("Game code at %08X differs, not installed", static_cast<unsigned>(check.Address));
 
