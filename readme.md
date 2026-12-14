@@ -111,6 +111,7 @@ copy in every module DLL, so anything one module records for another goes throug
 | OfflineSaveFix | Keeps an online related object out of save files, which tends to crash the game without an online connection. |
 | ModPackages | Loads mod content packages (PackageID 20 or higher, Automatic, Additive holders) from their `dlc_<ID>` folders, so mods can add files instead of editing shared ones. Adds the `OutfitDLCAddon` class, which appends outfit model mappings and items to the outfit page. |
 | FirstPerson | First person camera (F7): the camera sits between the eyes of the current pose, the player turns towards the view (turn speed can be overridden) and fights turn the view towards the target. The head, hair and hood (meshes skinned only to bones near the head) become shadow proxies, so they still cast shadows but don't block the view. The player is never culled by the occlusion test in first person (`NeverOccludePlayer` for outside of it too). |
+| Healing | Rum flasks with a drink key (O) and a flask HUD: a swig from a white room scene on the upper body, so Edward keeps walking, with the bottle in his hand. Refills at rum barrels, taverns and the ship's wheel. Tavern drinks and standing at a campfire heal too. For playthroughs without health regeneration. |
 | CrashHandler | Writes a crash report (`CrashReport.log`) and shows a message box when the game crashes. On by default. |
 
 Developer tools, not needed for playing:
