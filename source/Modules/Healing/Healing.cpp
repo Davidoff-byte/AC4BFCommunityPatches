@@ -33,7 +33,7 @@ namespace
 		float CampfireRadius = 5.0f;
 		float CampfirePerSec = 0.04f;
 		float CampfireCombatDelay = 6.0f;
-		uint32_t PadDrink = 0x0002;
+		uint32_t PadDrink = 0x8100;
 		int FlaskMax = 3;
 		int CargoPerFlask = 0;
 		float RumHeal = 0.5f;
@@ -87,7 +87,7 @@ namespace
 		s.CampfireRadius = cp::Config::GetFloat("Campfire", "Radius", 5.0f);
 		s.CampfirePerSec = cp::Config::GetFloat("Campfire", "HealPerSecond", 0.04f);
 		s.CampfireCombatDelay = cp::Config::GetFloat("Campfire", "DelayAfterHit", 6.0f);
-		s.PadDrink = static_cast<uint32_t>(GetHex("Rum", "PadDrink", 0x0002));
+		s.PadDrink = static_cast<uint32_t>(GetHex("Rum", "PadDrink", 0x8100));
 		s.FlaskMax = cp::Config::GetInt("Rum", "Flasks", 3);
 		s.CargoPerFlask = cp::Config::GetInt("Rum", "CargoPerFlask", 0);
 		s.RumHeal = cp::Config::GetFloat("Rum", "Heal", 0.5f);
